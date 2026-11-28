@@ -1,3 +1,10 @@
+import crypto from "node:crypto";
+
+/** Generates a fresh random UUID v4 for client_event_id. */
+export function newEventId(): string {
+  return crypto.randomUUID();
+}
+
 /** Formats today + offsetDays as "YYYY-MM-DD" (the ISO form parsePromiseDate accepts). */
 export function isoDateDaysFromNow(offsetDays: number): string {
   const date = new Date();

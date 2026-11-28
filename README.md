@@ -1,6 +1,13 @@
 # Lenden
 
 <p align="center">
+  <a href="https://lenden-omega.vercel.app/"><img src="https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel" alt="Live Demo" /></a>
+  <a href="https://lenden-0xu3.onrender.com/api/healthz"><img src="https://img.shields.io/badge/API%20Health-Active-22C55E?style=for-the-badge" alt="API Health" /></a>
+  <img src="https://img.shields.io/badge/Tests-89%20Passing-22C55E.svg?style=for-the-badge" alt="Tests" />
+  <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+</p>
+
+<p align="center">
   <strong>Your business remembers — even when the paperwork doesn't.</strong>
 </p>
 
@@ -210,6 +217,21 @@ I've deliberately scoped this build around proving the actual product thesis —
 - Multilingual support beyond Hindi/English
 
 Each of these is a real, considered next step — left out specifically because building them now, untested, would have cost the reliability of what's already working.
+
+## Testing
+
+Lenden includes an extensive **Vitest** test suite with **89 automated tests across 13 test suites** covering:
+- **Promise Date Parsing:** Exhaustive testing of relative Hinglish dates (`"10 din baad"`), ISO dates, and weekday permutations (`"Friday next month"`, `"next month Friday"`).
+- **FIFO Promise Allocations:** Read-time matching of payments against outstanding customer promises.
+- **Idempotency & Concurrency:** Safe client-event deduplication and race condition handling.
+- **Ledger Invariants:** Exact balance calculations and transactional integrity.
+- **Error Boundaries:** Global error sanitization ensuring clean JSON errors without leaking SQL or stack traces.
+
+To run the test suite locally:
+
+```bash
+TEST_DATABASE_URL=postgres://localhost:5432/lenden_test pnpm test
+```
 
 ## What I actually learned building this
 

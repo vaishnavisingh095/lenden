@@ -337,7 +337,9 @@ export const parsePromiseDate = (
     );
 
     result.setHours(0, 0, 0, 0);
-      }
+
+    return result;
+  }
 
   // Hinglish: "10 din baad", "5 din baad"
   const daysAfterMatch = input.match(
